@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invisible Patient — Rural Child & Elder Care Network</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== SECURE LOGIN SCREEN ==================== -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-shell">
+      <!-- Atmospheric Gradient Left Panel -->
+      <div class="login-visual">
+        <div class="login-brand">
+          <div class="login-brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21s-7-4.5-9.2-9A5.5 5.5 0 0 1 12 6.2 5.5 5.5 0 0 1 21.2 12C19 16.5 12 21 12 21z"/>
+              <path d="M8.5 12h2l1.2-2.2 1.6 4.4 1.2-2.2h1.5"/>
+            </svg>
+          </div>
+          <span class="login-brand-name">invisible patient</span>
+        </div>
+
+        <div class="login-hero-stat">
+          <div class="login-pill-tag">🛡️ Verified Rural Care Network</div>
+          <h1 class="login-big-title">Every child &amp; elder stays visible and safe.</h1>
+          <p class="login-visual-desc">Role-protected access connecting families, ASHA workers, volunteers, NGOs, and government health officers — even in low-connectivity villages.</p>
+        </div>
+
+        <div class="login-trust-grid">
+          <div class="login-trust-item">
+            <strong>🔒 Role-Based Access</strong>
+            <span>Protected records &amp; audit trail</span>
+          </div>
+          <div class="login-trust-item">
+            <strong>📡 Offline-First</strong>
+            <span>Auto-syncs when signal returns</span>
+          </div>
+          <div class="login-trust-item">
+            <strong>🎙️ Voice &amp; 4 Languages</strong>
+            <span>EN · हिन्दी · मराठी · தமிழ்</span>
+          </div>
+          <div class="login-trust-item">
+            <strong>🆘 Daily Elder SOS</strong>
+            <span>Auto-pings nearest volunteer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Crisp White Sign-In Form Right Panel -->
+      <div class="login-form-side">
+        <div class="login-top-row">
+          <span class="secure-badge">🔐 Encrypted Session</span>
+          <div class="lang-group" role="group" aria-label="Language switcher">
+            <button class="lang-btn active" data-lang="en" type="button">EN</button>
+            <button class="lang-btn" data-lang="hi" type="button">हिन्दी</button>
+            <button class="lang-btn" data-lang="mr" type="button">मराठी</button>
+            <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
+          </div>
+        </div>
+
+        <h2 class="login-heading">Sign in to workspace</h2>
+        <p class="login-sub">Choose your role and verify with ID/password or 4-digit OTP.</p>
+
+        <!-- Role Selector Pills -->
+        <div class="role-pills" id="loginRolePills">
+          <button class="role-pill active" type="button" data-role="asha">🩺 ASHA Worker</button>
+          <button class="role-pill" type="button" data-role="officer">🏛️ NGO / Officer</button>
+          <button class="role-pill" type="button" data-role="volunteer">🙋 Volunteer</button>
+          <button class="role-pill" type="button" data-role="guardian">👨‍👩‍👧 Guardian</button>
+        </div>
+
+        <!-- Password vs OTP toggle -->
+        <div class="auth-mode-tabs">
+          <button class="auth-mode-btn active" type="button" data-authmode="password">Password</button>
+          <button class="auth-mode-btn" type="button" data-authmode="otp">Mobile OTP</button>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-field mb-12">
+            <label class="form-label" for="loginId" id="loginIdLabel">Mobile Number or Official ID</label>
+            <input class="input" id="loginId" type="text" value="sunita.asha@phc.gov.in" placeholder="e.g. +91 98230 11042 or ID" required />
+          </div>
+
+          <div class="form-field mb-12" id="loginPwField">
+            <label class="form-label" for="loginPassword">Password / Passcode</label>
+            <div class="pw-wrap">
+              <input class="input" id="loginPassword" type="password" value="care@2026" placeholder="Enter your password" required />
+              <button class="pw-toggle" id="togglePwBtn" type="button">Show</button>
+            </div>
+          </div>
+
+          <div class="form-field mb-12 hidden" id="loginOtpField">
+            <label class="form-label" for="loginOtp">4-Digit SMS OTP</label>
+            <div class="flex gap-8">
+              <input class="input tabular" id="loginOtp" type="text" maxlength="6" placeholder="Enter 4821" />
+              <button class="btn btn-secondary btn-sm" id="sendOtpBtn" type="button">Send OTP</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-secondary mb-12">
+            <label class="flex items-center gap-8" style="cursor:pointer;">
+              <input type="checkbox" id="rememberMe" checked style="accent-color:var(--ink);" />
+              <span>Keep signed in (offline safe)</span>
+            </label>
+            <span class="text-muted">Demo PIN: <strong>care@2026</strong></span>
+          </div>
+
+          <div class="login-error" id="loginError"></div>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit">
+            <span>Sign In Securely</span>
+            <span>→</span>
+          </button>
+        </form>
+
+        <div class="login-divider">OR ONE-CLICK DEMO ACCESS</div>
+
+        <div class="demo-access-row">
+          <button class="btn btn-secondary btn-sm" type="button" data-quick-login="asha">🩺 Enter as ASHA</button>
+          <button class="btn btn-secondary btn-sm" type="button" data-quick-login="officer">🏛️ Enter as Officer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN AUTHENTICATED APP SHELL ==================== -->
+  <div class="app-frame-outer hidden" id="appShellOuter">
+    <div class="app-shell">
+      <!-- Single Classic Zentra-Style Top Bar -->
+      <header class="topbar">
+        <div class="topbar-inner">
+          <a href="#overview" class="brand" id="brandLink" aria-label="Invisible Patient Home">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-4.5-9.2-9A5.5 5.5 0 0 1 12 6.2 5.5 5.5 0 0 1 21.2 12C19 16.5 12 21 12 21z"/>
+                <path d="M8.5 12h2l1.2-2.2 1.6 4.4 1.2-2.2h1.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title" data-i18n="brandTitle">invisible patient</div>
+            </div>
+          </a>
+
+          <!-- Centered Pill Navigation (Black Active Pill) -->
+          <nav class="center-nav" aria-label="Main navigation">
+            <button class="nav-tab active" data-view="overview" type="button">
+              <span data-i18n="navOverview">Home</span>
+            </button>
+            <button class="nav-tab" data-view="register" type="button">
+              <span aria-hidden="true">🎙️</span>
+              <span data-i18n="navRegister">Register</span>
+            </button>
+            <button class="nav-tab" data-view="queue" type="button">
+              <span data-i18n="navQueue">Smart Match</span>
+              <span class="nav-badge tabular" id="navQueueBadge">0</span>
+            </button>
+            <button class="nav-tab" data-view="field" type="button">
+              <span data-i18n="navField">Field Action</span>
+            </button>
+            <button class="nav-tab" data-view="elderly" type="button">
+              <span aria-hidden="true">🆘</span>
+              <span data-i18n="navElderly">SOS</span>
+              <span class="nav-badge alert tabular" id="navSosBadge">0</span>
+            </button>
+            <button class="nav-tab" data-view="impact" type="button">
+              <span data-i18n="navImpact">Villages</span>
+            </button>
+          </nav>
+
+          <!-- Right Controls: Offline, Sync, Languages, Bell, Profile -->
+          <div class="topbar-right">
+            <button class="sync-btn" id="syncBtn" type="button" style="display:none;">
+              <span>↻</span>
+              <span class="queue-count tabular" id="queueCount">0</span>
+            </button>
+
+            <div class="lang-group" role="group" aria-label="Language switcher">
+              <button class="lang-btn active" data-lang="en" type="button">EN</button>
+              <button class="lang-btn" data-lang="hi" type="button">हिन्दी</button>
+              <button class="lang-btn" data-lang="mr" type="button">मराठी</button>
+              <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
+            </div>
+
+            <button class="icon-circle-btn" id="networkToggle" type="button" title="Toggle Online / Offline Mode" aria-label="Network status toggle">
+              <span style="font-size:14px;">📡</span>
+              <span class="mini-dot"></span>
+            </button>
+
+            <button class="icon-circle-btn" id="sosBellBtn" type="button" title="Open SOS & Escalations" aria-label="Alerts">
+              <span style="font-size:14px;">🔔</span>
+              <span class="bell-dot" id="bellDot"></span>
+            </button>
+
+            <div class="user-menu-wrap">
+              <button class="user-avatar-btn" id="userMenuBtn" type="button" aria-label="Account menu">
+                <span class="user-avatar-circle" id="userAvatarInitials">SD</span>
+                <span style="font-size:11px; color:var(--ink-muted);">▾</span>
+              </button>
+              <div class="user-menu-dropdown" id="userMenuDropdown">
+                <div class="fw-700" id="userMenuName">Sunita Devi</div>
+                <div class="text-xs text-muted mb-12" id="userMenuRole">ASHA Worker · Rampur</div>
+                <div class="badge badge-resolved mb-12" style="width:100%; justify-content:center;">🔒 Session Verified</div>
+                <button class="btn btn-secondary btn-sm btn-block" id="logoutBtn" type="button">↩ Sign Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Offline Banner -->
+      <div class="offline-banner" id="offlineBanner" style="display:none;">
+        <div class="offline-banner-inner">
+          <span>📡 <span data-i18n="offlineBanner">Offline mode active — new reports &amp; check-ins save safely on this device and auto-sync when connected.</span></span>
+          <span class="fw-700 tabular" id="offlineBannerCount">0 queued</span>
+        </div>
+      </div>
+
+      <!-- Main Workspace -->
+      <main class="main">
+        <!-- ==================== VIEW 1: ZENTRA-STYLE BENTO OVERVIEW ==================== -->
+        <section class="view-panel active" id="view-overview">
+          <div class="page-head">
+            <div>
+              <div class="page-title-row">
+                <h1 class="page-title" data-i18n="navOverview">Overview</h1>
+                <span class="title-link-pill" title="Live synced rural network">🔗</span>
+              </div>
+            </div>
+
+            <div class="header-controls">
+              <div class="range-group">
+                <span class="range-chip">📅 This Week</span>
+                <span class="range-sep">compared to</span>
+                <span class="range-chip">Last Week</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" type="button" data-goto="elderly">🆘 SOS Hub</button>
+              <button class="btn btn-primary btn-sm" type="button" data-goto="register">
+                <span data-i18n="registerBtn">Report Need</span> ＋
+              </button>
+            </div>
+          </div>
+
+          <!-- ROW 1: Stepped Care Funnel (Blue Hatch) + Total Lives Reached (Green/Blue/Pink Hatch) -->
+          <div class="bento-row-1">
+            <div class="bento-card funnel-card">
+              <div class="flex items-center justify-between">
+                <h2 class="card-title">Care Pipeline</h2>
+                <button class="dots-menu" type="button" data-goto="queue" title="Open Smart Match queue">⋯</button>
+              </div>
+
+              <div class="funnel-grid" id="overviewFunnel"></div>
+
+              <div class="prompt-bar">
+                <div class="prompt-bar-head">
+                  <span>✨ What would you like to explore or report next?</span>
+                  <span style="opacity:0.7;">🎙️</span>
+                </div>
+                <div class="prompt-input-row" data-goto="register" role="button" tabindex="0">
+                  <span>Log a rural child or elder case using <span class="prompt-chip">/voice report</span> or symbols</span>
+                  <span style="color:var(--blue); font-weight:700;">→</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-card volume-card" id="overviewVolumeCard"></div>
+          </div>
+
+          <!-- ROW 2: Pink Retention Area Chart + Twin Dot-Matrix Cards + Glassmorphic Insight Card -->
+          <div class="bento-row-2">
+            <div class="bento-card card-pad">
+              <div class="flex items-center justify-between mb-12">
+                <h3 class="card-title">Follow-up Retention</h3>
+                <button class="dots-menu" type="button" data-goto="field" title="Open Field Action">⋯</button>
+              </div>
+              <div id="retentionChartWrap"></div>
+            </div>
+
+            <div class="bento-stack">
+              <div class="bento-card dot-card" id="childDotCard"></div>
+              <div class="bento-card dot-card" id="elderDotCard"></div>
+            </div>
+
+            <div class="insight-card" id="insightCard" role="button" tabindex="0" title="Click to cycle insights"></div>
+          </div>
+
+          <!-- ROW 3: Priority Active Cases + Top Unmet-Need Villages -->
+          <div class="grid-2">
+            <div class="bento-card">
+              <div class="card-header bordered">
+                <div>
+                  <h2 class="card-title">🚨 <span data-i18n="recentTitle">Priority Active Cases</span></h2>
+                  <p class="card-sub" data-i18n="recentSub">Sorted automatically by urgency, SLA timer &amp; proximity</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button" data-goto="queue" data-i18n="viewAllQueue">Open Smart Match</button>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID / Patient</th>
+                      <th>Need</th>
+                      <th>Village</th>
+                      <th>Urgency</th>
+                      <th>Helper</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewCasesBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="bento-card">
+              <div class="card-header bordered">
+                <div>
+                  <h2 class="card-title">🗺️ <span data-i18n="villageSnapshot">Top Unmet-Need Villages</span></h2>
+                  <p class="card-sub" data-i18n="villageSnapshotSub">Where NGOs &amp; PHC officers should focus next</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button" data-goto="impact" data-i18n="viewVillages">Villages</button>
+              </div>
+              <div class="card-pad" id="overviewVillages"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: REGISTER (VOICE + SYMBOLS) ==================== -->
+        <section class="view-panel" id="view-register">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title" style="font-size:28px;">🎙️ <span data-i18n="regTitle">Register a Child or Elderly Need</span></h1>
+              <p class="page-desc" data-i18n="regDesc">Tap clear symbols or use voice in your language — no typing required. Works offline.</p>
+            </div>
+            <button class="audio-pill" id="readGuideBtn" type="button">
+              <span>🔊</span>
+              <span data-i18n="listenBtn">Listen Guide</span>
+            </button>
+          </div>
+
+          <div class="voice-bar">
+            <div class="voice-bar-info">
+              <button class="mic-btn" id="micBtn" type="button" aria-label="Tap to speak in selected language">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+              </button>
+              <div>
+                <div class="fw-700" style="font-size:14px;">🎙️ <span data-i18n="voiceTitle">Voice Helper (No Reading or Typing Needed)</span></div>
+                <div class="text-sm text-secondary" id="voiceStatus" data-i18n="voiceDesc">Tap the microphone and speak naturally in your language. The form fills itself.</div>
+                <div class="sample-chips" id="voiceSamplesWrap"></div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="micTextBtn" type="button">● <span data-i18n="tapSpeak">Tap to Speak</span></button>
+            <div class="voice-transcript" id="voiceTranscript">
+              <span id="voiceTranscriptText"></span>
+              <span class="badge badge-resolved" data-i18n="voiceApplied">Auto-filled from voice</span>
+            </div>
+          </div>
+
+          <div class="register-layout">
+            <form class="card card-pad" id="registerForm" novalidate>
+              <div class="form-field full mb-16">
+                <label class="form-label" data-i18n="groupLabel">Who needs help?</label>
+                <div class="group-selector">
+                  <button class="group-option selected" type="button" data-group="child">
+                    <span class="group-emoji sym-lg">👶</span>
+                    <span>
+                      <div class="fw-700" data-i18n="groupChild">Young Child (0–5 yrs)</div>
+                      <div class="text-xs text-muted" data-i18n="groupChildSub">Nutrition, vaccines, growth</div>
+                    </span>
+                  </button>
+                  <button class="group-option" type="button" data-group="elder">
+                    <span class="group-emoji sym-lg">🧓</span>
+                    <span>
+                      <div class="fw-700" data-i18n="groupElder">Elderly (60+ yrs)</div>
+                      <div class="text-xs text-muted" data-i18n="groupElderSub">Medicines, chronic care, safety</div>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="inpName">🏷️ <span data-i18n="nameLabel">Name (or Alias)</span></label>
+                  <input class="input" id="inpName" type="text" data-i18n-placeholder="namePlaceholder" placeholder="e.g. Aarav / Elderly neighbour" required />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="inpAge">🎂 <span data-i18n="ageLabel">Age</span></label>
+                  <input class="input tabular" id="inpAge" type="number" min="0" max="110" value="3" required />
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="inpVillage">📍 <span data-i18n="villageLabel">Village / Ward</span></label>
+                  <div class="flex gap-8">
+                    <select class="select" id="inpVillage"></select>
+                    <button class="btn btn-secondary btn-sm" id="gpsPinBtn" type="button" title="Auto-detect nearest village">📡</button>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="inpReporter">🤝 <span data-i18n="reporterLabel">Reported By</span></label>
+                  <select class="select" id="inpReporter">
+                    <option value="Guardian">👨‍👩‍👧 Guardian / Family</option>
+                    <option value="Neighbour">🏘️ Neighbour</option>
+                    <option value="ASHA Worker">🩺 ASHA Worker</option>
+                    <option value="Volunteer">🙋 Volunteer</option>
+                    <option value="Voice Kiosk">🎙️ Voice Input</option>
+                  </select>
+                </div>
+
+                <div class="form-field full">
+                  <label class="form-label" data-i18n="needLabel">Primary Need (Tap one)</label>
+                  <div class="need-grid" id="needGrid">
+                    <button class="need-btn selected" type="button" data-need="Nutrition"><span class="sym">🥣</span><span data-i18n="needNutrition">Nutrition</span></button>
+                    <button class="need-btn" type="button" data-need="Vaccination"><span class="sym">💉</span><span data-i18n="needVaccination">Vaccination</span></button>
+                    <button class="need-btn" type="button" data-need="Medicines"><span class="sym">💊</span><span data-i18n="needMedicines">Medicines</span></button>
+                    <button class="need-btn" type="button" data-need="Daily Care"><span class="sym">🤝</span><span data-i18n="needDailyCare">Daily Care</span></button>
+                  </div>
+                </div>
+
+                <div class="form-field full">
+                  <label class="form-label">⚠️ <span data-i18n="riskLabel">Quick Urgency Signals (Tap all that apply)</span></label>
+                  <div class="check-grid" id="riskGrid">
+                    <label class="check-pill"><input type="checkbox" value="missedVaccine" /><span>💉 <span data-i18n="riskMissedVaccine">Missed 2+ vaccines</span></span></label>
+                    <label class="check-pill"><input type="checkbox" value="malnutrition" /><span>⚖️ <span data-i18n="riskMalnutrition">Visible weight loss / weak</span></span></label>
+                    <label class="check-pill"><input type="checkbox" value="livesAlone" /><span>🏚️ <span data-i18n="riskLivesAlone">Lives alone (no caregiver)</span></span></label>
+                    <label class="check-pill"><input type="checkbox" value="chronic" /><span>❤️‍🩹 <span data-i18n="riskChronic">Chronic illness (BP/Sugar)</span></span></label>
+                    <label class="check-pill"><input type="checkbox" value="bedridden" /><span>🦯 <span data-i18n="riskBedridden">Bedridden / difficulty walking</span></span></label>
+                    <label class="check-pill"><input type="checkbox" value="noMedicine" /><span>🚫💊 <span data-i18n="riskNoMedicine">Out of essential medicines</span></span></label>
+                  </div>
+                </div>
+
+                <div class="form-field full">
+                  <label class="form-label" for="inpCondition">🗒️ <span data-i18n="conditionLabel">Health Condition / Notes</span></label>
+                  <textarea class="textarea" id="inpCondition" data-i18n-placeholder="conditionPlaceholder" placeholder="e.g. Missed DPT booster, fever, lives alone with diabetes…"></textarea>
+                </div>
+              </div>
+
+              <div class="mt-16">
+                <button class="btn btn-primary btn-lg btn-block" id="submitCaseBtn" type="submit">
+                  <span>🚨</span>
+                  <span id="submitCaseText" data-i18n="submitCase">Log Case &amp; Alert Nearest Helper</span>
+                </button>
+              </div>
+            </form>
+
+            <aside class="card sticky-panel">
+              <div class="card-header bordered">
+                <div>
+                  <h2 class="card-title">✨ <span data-i18n="previewTitle">Live Smart-Match Preview</span></h2>
+                  <p class="card-sub" data-i18n="previewSub">Updates instantly as you select details</p>
+                </div>
+              </div>
+              <div class="card-pad">
+                <div class="match-box">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs fw-700 text-secondary" data-i18n="urgencyScore">Urgency Priority</span>
+                    <span class="badge badge-standard" id="previewTierBadge">Standard</span>
+                  </div>
+                  <div class="match-score-bar"><div class="match-score-fill" id="previewScoreFill" style="width:48%"></div></div>
+                  <div class="flex items-center justify-between text-xs text-muted">
+                    <span>Score: <strong class="tabular" id="previewScoreVal">48</strong>/100</span>
+                    <span id="previewSlaText">SLA: 6 hrs</span>
+                  </div>
+                </div>
+                <div class="match-box">
+                  <div class="text-xs fw-700 text-secondary mb-12">🤝 <span data-i18n="matchedHelper">Auto-Matched Nearest Helper</span></div>
+                  <div class="helper-mini" id="previewHelper"></div>
+                </div>
+                <div class="match-box" style="margin-bottom:0;">
+                  <div class="text-xs fw-700 text-secondary mb-12">🏛️ <span data-i18n="schemesFlagged">Eligible Government Schemes</span></div>
+                  <div class="chip-row" id="previewSchemes"></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 3: SMART MATCH & QUEUE ==================== -->
+        <section class="view-panel" id="view-queue">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title" style="font-size:28px;">🧭 <span data-i18n="queueTitle">Smart Match &amp; Triage Queue</span></h1>
+              <p class="page-desc" data-i18n="queueDesc">Cases auto-sorted by urgency score, SLA escalation risk, and distance to the nearest available helper.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" type="button" data-goto="register"><span data-i18n="registerBtn">Report Need</span> ＋</button>
+          </div>
+
+          <div class="filter-bar">
+            <div class="pill-group" id="queueFilters">
+              <button class="filter-pill active" data-filter="all" type="button">📋 <span data-i18n="filterAll">All</span></button>
+              <button class="filter-pill" data-filter="critical" type="button">🚨 <span data-i18n="filterCritical">Critical</span></button>
+              <button class="filter-pill" data-filter="child" type="button">👶 <span data-i18n="filterChild">Children</span></button>
+              <button class="filter-pill" data-filter="elder" type="button">🧓 <span data-i18n="filterElder">Elderly</span></button>
+              <button class="filter-pill" data-filter="escalated" type="button">⚠️ <span data-i18n="filterEscalated">Escalated</span></button>
+              <button class="filter-pill" data-filter="resolved" type="button">✅ <span data-i18n="filterResolved">Resolved</span></button>
+            </div>
+
+            <div class="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input class="search-input" id="queueSearch" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="Search name, ID, village, need…" />
+            </div>
+          </div>
+
+          <div class="case-list" id="queueList"></div>
+        </section>
+
+        <!-- ==================== VIEW 4: FIELD ACTION ==================== -->
+        <section class="view-panel" id="view-field">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title" style="font-size:28px;">🩺 <span data-i18n="fieldTitle">Helper Field Action &amp; Follow-up</span></h1>
+              <p class="page-desc" data-i18n="fieldDesc">Accept assigned cases, record home visits, schedule next vaccine/check-up reminders, and verify scheme enrollment.</p>
+            </div>
+          </div>
+
+          <div class="field-grid">
+            <div class="card card-pad">
+              <h3 class="card-title mb-12">📋 <span data-i18n="assignedCases">Assigned &amp; Active Queue</span></h3>
+              <div id="fieldCaseList"></div>
+            </div>
+            <div class="card card-pad" id="fieldDetailPanel">
+              <div class="empty-state" data-i18n="selectCaseHint">Select a case to log a visit or update status.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 5: ELDERLY SOS & DAILY CHECK-IN ==================== -->
+        <section class="view-panel" id="view-elderly">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title" style="font-size:28px;">🆘 <span data-i18n="elderlyTitle">Elderly SOS &amp; Daily Check-in</span></h1>
+              <p class="page-desc" data-i18n="elderlyDesc">Simple one-tap daily safety check. If an elder does not tap "I’m Okay" by the deadline, the nearest volunteer is pinged automatically.</p>
+            </div>
+            <button class="audio-pill" id="readElderlyBtn" type="button">
+              <span>🔊</span>
+              <span data-i18n="readAloudPrompt">Play Voice Prompt</span>
+            </button>
+          </div>
+
+          <div class="elderly-grid">
+            <div class="checkin-phone" id="elderlyPhoneCard"></div>
+            <div class="card">
+              <div class="card-header bordered">
+                <div>
+                  <h2 class="card-title">👀 <span data-i18n="elderlyWatchlist">Elderly Daily Check-in Watchlist</span></h2>
+                  <p class="card-sub" data-i18n="elderlyWatchSub">Select a senior to preview their one-tap phone screen</p>
+                </div>
+              </div>
+              <div class="card-pad" id="elderlyWatchlist"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 6: VILLAGES & IMPACT ==================== -->
+        <section class="view-panel" id="view-impact">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title" style="font-size:28px;">📊 <span data-i18n="impactTitle">NGO &amp; Government Unmet-Needs Dashboard</span></h1>
+              <p class="page-desc" data-i18n="impactDesc">Pinpoint which villages have the most unmet child &amp; elderly needs, track helper response speed, and plan CSR or PHC deployment.</p>
+            </div>
+            <select class="select" id="villageSort" style="width:auto; min-width:210px;">
+              <option value="severity" data-i18n="sortSeverity">Sort: Highest Unmet Need</option>
+              <option value="total" data-i18n="sortUnmet">Sort: Total Cases</option>
+              <option value="response" data-i18n="sortResponse">Sort: Slowest Response</option>
+            </select>
+          </div>
+
+          <div class="card mb-16">
+            <div class="card-header bordered">
+              <div>
+                <h2 class="card-title">🗺️ <span data-i18n="villagePriorityTitle">Village Unmet-Needs Priority Map</span></h2>
+                <p class="card-sub" data-i18n="villagePrioritySub">Ranked by severity index (unmet cases + missed vaccines + elders alone + SOS)</p>
+              </div>
+              <div class="chart-legend">
+                <span><i class="legend-dot" style="background:var(--danger);"></i>Critical Zone</span>
+                <span><i class="legend-dot" style="background:var(--amber);"></i>High Priority</span>
+                <span><i class="legend-dot" style="background:var(--blue);"></i>Stable</span>
+              </div>
+            </div>
+            <div class="card-pad">
+              <div class="village-grid" id="villageHeatmap"></div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Village / Block</th>
+                      <th>Child Nutrition</th>
+                      <th>Missed Vaccines</th>
+                      <th>Elders Alone</th>
+                      <th>Live Open / SOS</th>
+                      <th>Avg Response</th>
+                      <th>Priority</th>
+                    </tr>
+                  </thead>
+                  <tbody id="villageTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-equal mb-16">
+            <div class="card card-pad">
+              <div class="flex items-center justify-between mb-12" style="flex-wrap:wrap; gap:8px;">
+                <h3 class="card-title">📈 <span data-i18n="weeklyTrendTitle">Weekly Cases Opened vs. Resolved</span></h3>
+                <div class="chart-legend">
+                  <span><i class="legend-dot" style="background:var(--blue);"></i>Opened</span>
+                  <span><i class="legend-dot" style="background:var(--green);"></i>Resolved</span>
+                </div>
+              </div>
+              <div class="chart-box" id="weeklyChart"></div>
+            </div>
+
+            <div class="card card-pad">
+              <h3 class="card-title mb-16">🧩 <span data-i18n="needBreakdownTitle">Unmet Needs by Category</span></h3>
+              <div id="needBreakdownBars"></div>
+              <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+              <h3 class="card-title mb-12">⏱️ <span data-i18n="responseByRoleTitle">Avg Response Time by Helper Type</span></h3>
+              <div id="roleResponseBars"></div>
+            </div>
+          </div>
+
+          <div class="card card-pad mb-16">
+            <h3 class="card-title mb-12">🏛️ <span data-i18n="schemeImpactTitle">Government Scheme Linkages Flagged</span></h3>
+            <div class="grid-3" id="schemeSummaryGrid"></div>
+          </div>
+
+          <h3 class="card-title mb-12">🌱 <span data-i18n="sustainTitle">Rural Readiness &amp; Sustainability Model</span></h3>
+          <div class="grid-3">
+            <div class="sustain-tile">
+              <span class="sym-badge teal">📡</span>
+              <h4>Offline-First &amp; Voice UI</h4>
+              <p>Works in low-connectivity villages with local outbox queuing, SMS fallback alerts, symbol menus, and voice input in regional languages.</p>
+            </div>
+            <div class="sustain-tile">
+              <span class="sym-badge amber">🤝</span>
+              <h4>CSR &amp; NGO Subscriptions</h4>
+              <p>District CSR sponsors village deployments while NGOs subscribe for unmet-needs analytics, audit trails, and donor impact reporting.</p>
+            </div>
+            <div class="sustain-tile">
+              <span class="sym-badge green">🏛️</span>
+              <h4>Government PHC Collaboration</h4>
+              <p>Direct alignment with ASHA networks, Anganwadi centres, Poshan Abhiyaan, Mission Indradhanush, PM-JAY, and IGNOAPS pensions.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span data-i18n="footerNote">Prototype · Built for low-connectivity rural India · Offline-first · Voice-enabled</span>
+        <button class="btn btn-secondary btn-sm" id="resetDemoBtn" type="button">↺ <span data-i18n="resetDemo">Reset Demo Data</span></button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Case Slide-over Drawer -->
+  <div class="drawer-backdrop" id="caseDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <div class="case-id" id="drawerCaseId">IP-0000</div>
+          <h2 class="page-title" style="font-size:20px; margin:2px 0 0;" id="drawerTitle">Patient Name</h2>
+        </div>
+        <button class="icon-close" id="drawerCloseBtn" type="button" aria-label="Close drawer">✕</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+      <div class="drawer-foot" id="drawerFoot"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
